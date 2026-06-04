@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks - J&T Taskflow</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+        <div class="container-fluid">
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler border-0 px-1 me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <a class="navbar-brand fs-4" href="dashboard.html">J&T <span class="text-dark">Taskflow</span></a>
+            
+            <div class="d-flex align-items-center ms-auto">
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=E3000F&color=fff" alt="User" width="32" height="32" class="rounded-circle me-2">
+                        <strong class="d-none d-md-block">Admin User</strong>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownUser">
+                        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> Profile</a></li>
+                        <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i> Sign out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            
+            <!-- Sidebar Navigation -->
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse offcanvas-md offcanvas-start" tabindex="-1">
+                <div class="offcanvas-header border-bottom d-md-none">
+                    <h5 class="offcanvas-title text-danger fw-bold">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
+                    <ul class="nav flex-column px-3 w-100">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="bi bi-grid-1x2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="tasks.html">
+                                <i class="bi bi-box-seam"></i> Tasks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="riders.html">
+                                <i class="bi bi-people"></i> Riders
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 fade-in">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-4 border-bottom">
+                    <h1 class="h2 fw-bold">Task Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="input-group input-group-sm me-2">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control" placeholder="Search tracking no...">
+                        </div>
+                        <button type="button" class="btn btn-sm btn-jt">
+                            <i class="bi bi-plus-lg"></i> Create Task
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <form class="row gy-2 gx-3 align-items-center">
+                            <div class="col-auto">
+                                <label class="visually-hidden" for="statusFilter">Status</label>
+                                <select class="form-select form-select-sm" id="statusFilter">
+                                    <option selected>All Status</option>
+                                    <option value="1">Pending</option>
+                                    <option value="2">In Transit</option>
+                                    <option value="3">Delivered</option>
+                                </select>
+                            </div>
+                            <div class="col-auto">
+                                <label class="visually-hidden" for="dateFilter">Date</label>
+                                <input type="date" class="form-control form-control-sm" id="dateFilter">
+                            </div>
+                            <div class="col-auto">
+                                <button type="button" class="btn btn-sm btn-outline-secondary">Filter</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col" class="ps-4">Tracking No.</th>
+                                        <th scope="col">Recipient</th>
+                                        <th scope="col">Destination</th>
+                                        <th scope="col">Rider Assigned</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col" class="text-end pe-4">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938475</td>
+                                        <td>Ahmad Fauzi</td>
+                                        <td>Kuala Lumpur</td>
+                                        <td>Ali Bin Abu</td>
+                                        <td><span class="badge badge-transit rounded-pill">In Transit</span></td>
+                                        <td class="text-end pe-4">
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938476</td>
+                                        <td>Siti Nurhaliza</td>
+                                        <td>Shah Alam</td>
+                                        <td>Muthu Kumar</td>
+                                        <td><span class="badge badge-pending rounded-pill">Pending</span></td>
+                                        <td class="text-end pe-4">
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938477</td>
+                                        <td>John Doe</td>
+                                        <td>Petaling Jaya</td>
+                                        <td>Ah Chong</td>
+                                        <td><span class="badge badge-delivered rounded-pill">Delivered</span></td>
+                                        <td class="text-end pe-4">
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938478</td>
+                                        <td>Farah Liyana</td>
+                                        <td>Subang Jaya</td>
+                                        <td>Unassigned</td>
+                                        <td><span class="badge badge-pending rounded-pill">Pending</span></td>
+                                        <td class="text-end pe-4">
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938479</td>
+                                        <td>Michael Lee</td>
+                                        <td>Klang</td>
+                                        <td>Ali Bin Abu</td>
+                                        <td><span class="badge badge-delivered rounded-pill">Delivered</span></td>
+                                        <td class="text-end pe-4">
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938480</td>
+                                        <td>David Wong</td>
+                                        <td>Bangi</td>
+                                        <td>Nur Aisyah</td>
+                                        <td><span class="badge badge-transit rounded-pill">In Transit</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938481</td>
+                                        <td>Zainab Hassan</td>
+                                        <td>Puchong</td>
+                                        <td>Kamal Ariffin</td>
+                                        <td><span class="badge badge-pending rounded-pill">Pending</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938482</td>
+                                        <td>Lim Ah Seng</td>
+                                        <td>Kajang</td>
+                                        <td>Siti Nur</td>
+                                        <td><span class="badge badge-delivered rounded-pill">Delivered</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938483</td>
+                                        <td>Maria Garcia</td>
+                                        <td>Damansara</td>
+                                        <td>Chong Wei</td>
+                                        <td><span class="badge badge-transit rounded-pill">In Transit</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938484</td>
+                                        <td>Anand Rao</td>
+                                        <td>Rawang</td>
+                                        <td>Raju Munisamy</td>
+                                        <td><span class="badge badge-delivered rounded-pill">Delivered</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938485</td>
+                                        <td>Jessica Lim</td>
+                                        <td>Cheras</td>
+                                        <td>Danial Hakim</td>
+                                        <td><span class="badge badge-pending rounded-pill">Pending</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938486</td>
+                                        <td>Ismail Yacob</td>
+                                        <td>Ampang</td>
+                                        <td>Sarah Jane</td>
+                                        <td><span class="badge badge-transit rounded-pill">In Transit</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938487</td>
+                                        <td>Goh Meng</td>
+                                        <td>Kuala Lumpur</td>
+                                        <td>Ali Bin Abu</td>
+                                        <td><span class="badge badge-delivered rounded-pill">Delivered</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938488</td>
+                                        <td>Nurul Huda</td>
+                                        <td>Shah Alam</td>
+                                        <td>Muthu Kumar</td>
+                                        <td><span class="badge badge-pending rounded-pill">Pending</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-danger">JT-9938489</td>
+                                        <td>Kumar Velu</td>
+                                        <td>Subang Jaya</td>
+                                        <td>Ah Chong</td>
+                                        <td><span class="badge badge-transit rounded-pill">In Transit</span></td>
+                                        <td class="text-end pe-4"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="card-footer bg-white border-top py-3 d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Showing 1 to 15 of 124 entries</small>
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
+
